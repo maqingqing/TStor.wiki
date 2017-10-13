@@ -1,13 +1,13 @@
 ## 文档1：gluster的进程与术语
 
 ### gluster的各个进程以及进程的作用：
-gluster：是一个可交互式命令行工具，方便于管理员对整个文件系统进行管理，安装系统后，可执行文件存在于/usr/local/sbin/中，在安装有该分布式文件系统的集群中任何一台机器上都可以使用这个工具。管理员可以通过这个这个工具做创建，删除，停止等卷操作，同时还可以这个工具执行负载均衡，数据迁移，重新调整文件系统部分参数等操作。
+    gluster：是一个可交互式命令行工具，方便于管理员对整个文件系统进行管理，安装系统后，可执行文件存在于/usr/local/sbin/中，在安装有该分布式文件系统的集群中任何一台机器上都可以使用这个工具。管理员可以通过这个这个工具做创建，删除，停止等卷操作，同时还可以这个工具执行负载均衡，数据迁移，重新调整文件系统部分参数等操作。
 
-glusterd(管理程序)：GlusterFS后台管理进程，运行在GluserFS分布式文件系统集群的所有节点上。是一个用于管理系统的守护进程，同时负责接收gluster发送过来的请求并执行相应的操作，比如：调用glusterfsd来启动数据brick服务。另外负责与其它主机上面的glusterd进程来同步信息。glusterd是整个文件系统的管理进程。
+    glusterd(管理程序)：GlusterFS后台管理进程，运行在GluserFS分布式文件系统集群的所有节点上。是一个用于管理系统的守护进程，同时负责接收gluster发送过来的请求并执行相应的操作，比如：调用glusterfsd来启动数据brick服务。另外负责与其它主机上面的glusterd进程来同步信息。glusterd是整个文件系统的管理进程。
 
-glusterfs(客户端)：文件系统客户端进程，根据卷配置信息将fuse发过来的操作请求逐层传递到最底层的protocol/client的xlator上，该xlator通过rpc与glusterfsd连接，将请求发送到glusterfsd服务器执行。
+     glusterfs(客户端)：文件系统客户端进程，根据卷配置信息将fuse发过来的操作请求逐层传递到最底层的protocol/client的xlator上，该xlator通过rpc与glusterfsd连接，将请求发送到glusterfsd服务器执行。
 
-glusterfsd(服务器端)：存储服务器端的进程，由glusterd进程启动，并根据卷的配置信息处理从客户端进程（如glusterfs)发送过来的请求，同时也负责处理从glusterd 发送过来的请求。
+    glusterfsd(服务器端)：存储服务器端的进程，由glusterd进程启动，并根据卷的配置信息处理从客户端进程（如glusterfs)发送过来的请求，同时也负责处理从glusterd 发送过来的请求。
 
 ### gluster的术语：
 
