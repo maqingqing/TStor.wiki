@@ -1,0 +1,1 @@
+## 文档4：CentOS二进制安装gluster
